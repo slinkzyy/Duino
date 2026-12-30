@@ -265,3 +265,11 @@ duino-gui
 duino update          # Pulls latest commits & rebuilds CLI (+ GUI on Linux)
 duino update --check  # Check if updates are available without modifying anything
 ```
+
+---
+
+## License & Disclaimer
+
+- **License:** [GNU General Public License v3.0 (GPL-3.0)](LICENSE) — free and open source; any distributed modifications must remain open source under GPL-3.0.
+- **Disclaimer:** Duino is an independent open-source project and is not affiliated with, sponsored by, or endorsed by Arduino S.r.l. Arduino is a registered trademark of Arduino S.r.l.
+
