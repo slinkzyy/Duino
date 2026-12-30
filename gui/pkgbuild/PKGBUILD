@@ -1,0 +1,31 @@
+# Maintainer: slinkzyy <https://github.com/slinkzyy/Duino>
+pkgname=duino
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Dlang (-betterC) microcontroller build system, CLI, and native Qt 6 Quick IDE"
+arch=('x86_64')
+url="https://github.com/slinkzyy/Duino"
+license=('MIT')
+depends=('ldc' 'dub' 'llvm' 'python' 'arduino-cli' 'qt6-base' 'qt6-declarative')
+optdepends=('esptool: ESP32 / ESP32-S3 / ESP32-C3 silicon probe & MAC discovery')
+source=()
+
+build() {
+  cd "${startdir}/../.."
+  dub build --build=release
+  mkdir -p gui/build
+  cd gui/build
+  qmake6 ../duino-gui.pro DESTDIR=.
+  make -j"$(nproc)"
+}
+
+package() {
+  cd "${startdir}/../.."
+  install -Dm755 "bin/duino" "${pkgdir}/usr/bin/duino"
+  install -Dm755 "gui/build/duino-gui" "${pkgdir}/usr/bin/duino-gui"
+  install -Dm644 "runtime/duino.d" "${pkgdir}/usr/share/duino/runtime/duino.d"
+  install -Dm755 "scripts/duino_ll2c.py" "${pkgdir}/usr/share/duino/scripts/duino_ll2c.py"
+  install -Dm644 "gui/pkgbuild/duino-gui.desktop" "${pkgdir}/usr/share/applications/duino-gui.desktop"
+  install -Dm644 "gui/pkgbuild/duino-gui.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/duino-gui.svg"
+  install -Dm644 "gui/pkgbuild/duino-gui.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/duino-gui.png"
+}

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Duino
+GenericName=Dlang Microcontroller IDE
+Comment=Dlang microcontroller IDE and flasher for AVR, ARM, RISC-V, and ESP32
+Exec=duino-gui %f
+Icon=duino-gui
+Terminal=false
+Categories=Development;IDE;Electronics;
+Keywords=arduino;dlang;esp32;avr;microcontroller;duino;
+StartupWMClass=duino-gui
+StartupNotify=true

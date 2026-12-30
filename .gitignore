@@ -1,0 +1,17 @@
+.build/
+.dub/
+dub.selections.json
+bin/duino-test-application
+__pycache__/
+*.py[cod]
+.pytest_cache/
+gui/build/
+gui/tests/build/
+gui/tests/.qmake.stash
+gui/tests/Makefile
+gui/*.o
+gui/moc_*
+gui/qrc_*
+gui/Makefile
+gui/.qmake.stash
+bin/duino

@@ -1,0 +1,7 @@
+name "duino"
+description "Duino CLI — Universal Microcontroller IDE & Board Detector"
+authors "slinkzyy"
+license "MIT"
+targetType "executable"
+targetName "duino"
+targetPath "bin"

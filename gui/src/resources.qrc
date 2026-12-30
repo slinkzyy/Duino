@@ -1,0 +1,24 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Main.qml</file>
+        <file alias="assets/duino-icon.png">../assets/duino-icon.png</file>
+        <file alias="assets/modules/dht.jpg">../assets/modules/dht.jpg</file>
+        <file alias="assets/modules/bme280.jpg">../assets/modules/bme280.jpg</file>
+        <file alias="assets/modules/dallastemperature.jpg">../assets/modules/dallastemperature.jpg</file>
+        <file alias="assets/modules/mpu6050.jpg">../assets/modules/mpu6050.jpg</file>
+        <file alias="assets/modules/qmi8658.jpg">../assets/modules/qmi8658.jpg</file>
+        <file alias="assets/modules/servo.jpg">../assets/modules/servo.jpg</file>
+        <file alias="assets/modules/neopixel.jpg">../assets/modules/neopixel.jpg</file>
+        <file alias="assets/modules/accelstepper.jpg">../assets/modules/accelstepper.jpg</file>
+        <file alias="assets/modules/buzzer.jpg">../assets/modules/buzzer.jpg</file>
+        <file alias="assets/modules/ssd1306.jpg">../assets/modules/ssd1306.jpg</file>
+        <file alias="assets/modules/liquidcrystal_i2c.jpg">../assets/modules/liquidcrystal_i2c.jpg</file>
+        <file alias="assets/modules/st7735_st7789.jpg">../assets/modules/st7735_st7789.jpg</file>
+        <file alias="assets/modules/ledcontrol.jpg">../assets/modules/ledcontrol.jpg</file>
+        <file alias="assets/modules/arduinojson.jpg">../assets/modules/arduinojson.jpg</file>
+        <file alias="assets/modules/pubsubclient.jpg">../assets/modules/pubsubclient.jpg</file>
+        <file alias="assets/modules/lora.jpg">../assets/modules/lora.jpg</file>
+        <file alias="assets/modules/irremote.jpg">../assets/modules/irremote.jpg</file>
+        <file alias="assets/modules/generic.jpg">../assets/modules/generic.jpg</file>
+    </qresource>
+</RCC>
