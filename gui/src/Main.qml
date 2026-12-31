@@ -1886,115 +1886,112 @@ ApplicationWindow {
                 anchors.rightMargin: 12
                 spacing: 10
 
-                // Brand lockup: v10 Dlang silicon chip + PCB traces spelling "uino"
-                Row {
+                // Brand lockup: compact PCB-trace "Duino" with routed accent net into "i" via (G2)
+                Canvas {
+                    id: duinoBrandCanvas
                     Layout.alignment: Qt.AlignVCenter
-                    spacing: -1
+                    width: 59
+                    height: 24
+                    antialiasing: true
+                    property color traceCol: textPrimary
+                    property color pinCol: textMuted
+                    property color accentColor: win.accentCol
+                    property color padFill: bgChrome
+                    onTraceColChanged: requestPaint()
+                    onPinColChanged: requestPaint()
+                    onAccentColorChanged: requestPaint()
+                    onPadFillChanged: requestPaint()
+                    onPaint: {
+                        var ctx = getContext("2d")
+                        ctx.reset()
+                        ctx.clearRect(0, 0, width, height)
+                        ctx.lineCap = "round"
+                        ctx.lineJoin = "round"
 
-                    Image {
-                        width: 30
-                        height: 30
-                        source: "qrc:/assets/duino-icon.png"
-                        fillMode: Image.PreserveAspectFit
-                        smooth: true
-                        mipmap: true
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
+                        // Short left IC pin stubs entering 'D' spine
+                        ctx.strokeStyle = pinCol
+                        ctx.lineWidth = 1.3
+                        ctx.beginPath()
+                        ctx.moveTo(0.9, 9.0)
+                        ctx.lineTo(3.2, 9.0)
+                        ctx.moveTo(0.9, 14.0)
+                        ctx.lineTo(3.2, 14.0)
+                        ctx.stroke()
 
-                    Canvas {
-                        id: uinoTracesCanvas
-                        visible: win.width >= 560
-                        width: 72
-                        height: 28
-                        anchors.verticalCenter: parent.verticalCenter
-                        antialiasing: true
-                        property color traceCol: textPrimary
-                        property color tealCol: "#00B4B8"
-                        property color padFill: bgChrome
-                        onTraceColChanged: requestPaint()
-                        onPadFillChanged: requestPaint()
-                        onPaint: {
-                            var ctx = getContext("2d")
-                            ctx.reset()
-                            ctx.clearRect(0, 0, width, height)
-                            ctx.lineCap = "round"
-                            ctx.lineJoin = "round"
+                        // Routed accent signal trace from 'D' upper bevel to 'i'-dot via
+                        ctx.strokeStyle = Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.65)
+                        ctx.lineWidth = 1.2
+                        ctx.beginPath()
+                        ctx.moveTo(10.0, 6.0)
+                        ctx.lineTo(13.0, 3.0)
+                        ctx.lineTo(27.2, 3.0)
+                        ctx.lineTo(29.8, 5.1)
+                        ctx.stroke()
 
-                            // Subtle top PCB feeder trace emerging from chip pin into "i" via dot
-                            ctx.strokeStyle = Qt.rgba(0.0, 0.706, 0.722, 0.55)
-                            ctx.lineWidth = 1.25
+                        // 'D' chamfered PCB loop
+                        ctx.strokeStyle = traceCol
+                        ctx.lineWidth = 1.9
+                        ctx.beginPath()
+                        ctx.moveTo(3.2, 6.0)
+                        ctx.lineTo(9.2, 6.0)
+                        ctx.lineTo(12.2, 9.0)
+                        ctx.lineTo(12.2, 14.0)
+                        ctx.lineTo(9.2, 17.0)
+                        ctx.lineTo(3.2, 17.0)
+                        ctx.closePath()
+                        ctx.stroke()
+
+                        // 'u', 'i', 'n', 'o' PCB traces
+                        ctx.lineWidth = 1.85
+                        ctx.beginPath()
+                        ctx.moveTo(16.8, 9.5)
+                        ctx.lineTo(16.8, 14.8)
+                        ctx.lineTo(19.0, 17.0)
+                        ctx.lineTo(22.4, 17.0)
+                        ctx.lineTo(24.6, 14.8)
+                        ctx.lineTo(24.6, 9.5)
+
+                        ctx.moveTo(29.8, 9.5)
+                        ctx.lineTo(29.8, 17.0)
+
+                        ctx.moveTo(35.0, 17.0)
+                        ctx.lineTo(35.0, 9.5)
+                        ctx.lineTo(40.8, 9.5)
+                        ctx.lineTo(43.0, 11.7)
+                        ctx.lineTo(43.0, 17.0)
+
+                        ctx.moveTo(50.2, 9.5)
+                        ctx.lineTo(54.0, 9.5)
+                        ctx.lineTo(56.2, 11.7)
+                        ctx.lineTo(56.2, 14.8)
+                        ctx.lineTo(54.0, 17.0)
+                        ctx.lineTo(50.2, 17.0)
+                        ctx.lineTo(48.0, 14.8)
+                        ctx.lineTo(48.0, 11.7)
+                        ctx.closePath()
+                        ctx.stroke()
+
+                        function drawVia(x, y, col, rOuter, rInner) {
                             ctx.beginPath()
-                            ctx.moveTo(0, 8.5)
-                            ctx.lineTo(25.5, 8.5)
-                            ctx.lineTo(28.5, 5.8)
-                            ctx.stroke()
-
-                            // Bottom PCB feeder trace emerging from chip pin into "u"
-                            ctx.strokeStyle = traceCol
-                            ctx.lineWidth = 2.1
-
-                            // Feeder stub into 'u'
-                            ctx.beginPath()
-                            ctx.moveTo(0, 12.5)
-                            ctx.lineTo(7, 12.5)
-                            ctx.lineTo(7, 19.5)
-                            ctx.lineTo(9.5, 22)
-                            ctx.lineTo(17.5, 22)
-                            ctx.lineTo(20, 19.5)
-                            ctx.lineTo(20, 12.5)
-                            ctx.stroke()
-
-                            // 'i' stem (connects cleanly from 'u' rail via subtle bottom jog)
-                            ctx.beginPath()
-                            ctx.moveTo(28.5, 12.5)
-                            ctx.lineTo(28.5, 22)
-                            ctx.stroke()
-
-                            // 'n' with 45-degree PCB chamfer
-                            ctx.beginPath()
-                            ctx.moveTo(36.5, 22)
-                            ctx.lineTo(36.5, 12.5)
-                            ctx.lineTo(46.5, 12.5)
-                            ctx.lineTo(49, 15)
-                            ctx.lineTo(49, 22)
-                            ctx.stroke()
-
-                            // 'o' octagonal PCB trace loop
-                            ctx.beginPath()
-                            ctx.moveTo(58.5, 12.5)
-                            ctx.lineTo(65.5, 12.5)
-                            ctx.lineTo(68, 15)
-                            ctx.lineTo(68, 19.5)
-                            ctx.lineTo(65.5, 22)
-                            ctx.lineTo(58.5, 22)
-                            ctx.lineTo(56, 19.5)
-                            ctx.lineTo(56, 15)
-                            ctx.closePath()
-                            ctx.stroke()
-
-                            // Tiny PCB solder-pad vias at trace endpoints
-                            function drawVia(x, y, col, r) {
-                                ctx.beginPath()
-                                ctx.arc(x, y, r, 0, Math.PI * 2)
-                                ctx.fillStyle = col
-                                ctx.fill()
-                                ctx.beginPath()
-                                ctx.arc(x, y, r * 0.42, 0, Math.PI * 2)
-                                ctx.fillStyle = padFill
-                                ctx.fill()
-                            }
-
-                            // Glowing Arduino-teal via pad as the dot of the 'i' (matches chip LED!)
-                            ctx.beginPath()
-                            ctx.arc(28.5, 5.8, 3.6, 0, Math.PI * 2)
-                            ctx.fillStyle = Qt.rgba(0.0, 0.706, 0.722, 0.28)
+                            ctx.arc(x, y, rOuter, 0, Math.PI * 2)
+                            ctx.fillStyle = col
                             ctx.fill()
-                            drawVia(28.5, 5.8, tealCol, 2.2)
-
-                            // Subtle terminal solder pads on 'u' and 'n'
-                            drawVia(20, 12.5, traceCol, 1.8)
-                            drawVia(49, 22, traceCol, 1.8)
+                            ctx.beginPath()
+                            ctx.arc(x, y, rInner, 0, Math.PI * 2)
+                            ctx.fillStyle = padFill
+                            ctx.fill()
                         }
+
+                        // Glowing accent solder-pad via for 'i' dot
+                        ctx.beginPath()
+                        ctx.arc(29.8, 5.1, 3.4, 0, Math.PI * 2)
+                        ctx.fillStyle = Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.34)
+                        ctx.fill()
+                        drawVia(29.8, 5.1, accentColor, 1.9, 0.72)
+
+                        // Hollow terminal vias on 'u' and 'n'
+                        drawVia(24.6, 9.5, traceCol, 1.45, 0.56)
+                        drawVia(43.0, 17.0, traceCol, 1.45, 0.56)
                     }
                 }
 
